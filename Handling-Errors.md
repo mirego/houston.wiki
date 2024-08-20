@@ -47,20 +47,22 @@ export default function TestComponent() {
   });
 
   return (
-    <button onClick={() => myTask.perform(false)} type="button">
-      Run to Completion
-    </button>
+    <div>
+      <button onClick={() => myTask.perform(false)} type="button">
+        Run to Completion
+      </button>
 
-    <button onClick={() => myTask.perform(true)} type="button">
-      Throw an Error
-    </button>
+      <button onClick={() => myTask.perform(true)} type="button">
+        Throw an Error
+      </button>
 
-    <ul>
-      <li>Task State: {myTask.state}</li>
-      <li>Completions: {completionsCount}</li>
-      <li>Errors: {errorsCount}</li>
-      <li>Finally block runs: {finallysCount}</li>
-    </ul>
+      <ul>
+        <li>Task State: {myTask.state}</li>
+        <li>Completions: {completionsCount}</li>
+        <li>Errors: {errorsCount}</li>
+        <li>Finally block runs: {finallysCount}</li>
+      </ul>
+    </div>
   );
 }
 ```
