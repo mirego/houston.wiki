@@ -11,9 +11,9 @@ This example demonstrates how you can `yield timeout(1000)` to pause execution f
 ```ts
 const waitAFewSeconds = task(function* () {
   setStatus('Gimme one second…');
-  await timeout(1000);
+  yield timeout(1000);
   setStatus('Gimme one more second…');
-  await timeout(1000);
+  yield timeout(1000);
   setStatus('OK, I'm done.');
 });
 ```
@@ -36,7 +36,7 @@ const myTask = task(function* () {
   setStatus('Thinking…');
 
   try {
-    await timeout(1000).then(() => {
+    yield timeout(1000).then(() => {
       throw 'Ahhhhh!!!!';
     });
     setStatus('This does not get used!');
