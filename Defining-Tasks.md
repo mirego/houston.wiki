@@ -24,7 +24,7 @@ When you `yield` a promise, the `yield` expression evaluates to the resolved val
 const myTask = task(function* () {
   setStatus('Thinking…');
   const promise = timeout(1000).then(() => 123);
-  const resolvedValue = await promise;
+  const resolvedValue = yield promise;
   setStatus(`The value is ${resolvedValue}`);
 });
 ```
