@@ -28,7 +28,7 @@ export default function TestComponent() {
   const myTask = useTask(function* () {
     try {
       setCount((count) => count + 1);
-      yield timeout(Infinity);
+      yield timeout(100_000);
     } finally {
       // finally blocks always get called,
       // even when the task is being canceled
