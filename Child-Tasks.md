@@ -11,45 +11,43 @@ import { useTask, timeout } from '@mirego/houston';
 export default function TestComponent() {
   const [status, setStatus] = useState('Waiting to start');
 
-  const parentTask = useTask({restartable: true, function* () {
-    setStatus('1. Parent: one moment…');
-    yield timeout(1000);
-    const value = yield this.childTask.perform();
-    setStatus(`5. Parent: child says "${value}"`);
-    yield timeout(1000);
-    setStatus('6. Done!');
-  });
-
-  const childTask = useTask(function* () {
-    setStatus('2. Child: one moment…');
-    yield timeout(1000);
-    const value = yield this.grandchildTask.perform();
-    setStatus(`4. Child: grandchild says "${value}"`);
-    yield timeout(1000);
-    return "What's up";
-  });
-
-  const grandchildTask = useTask(function* () {
+  const [grandchildTask] = useTask(function* () {
     setStatus('3. Grandchild: one moment…');
     yield timeout(1000);
     return 'Hello';
   });
 
+  const [childTask] = useTask(function* () {
+    setStatus('2. Child: one moment…');
+    yield timeout(1000);
+    const value = yield grandchildTask.perform();
+    setStatus(`4. Child: grandchild says "${value}"`);
+    yield timeout(1000);
+    return "What's up";
+  });
+
+  const [parentTask] = useTask({ restartable: true }, function* () {
+    setStatus('1. Parent: one moment…');
+    yield timeout(1000);
+    const value = yield childTask.perform();
+    setStatus(`5. Parent: child says "${value}"`);
+    yield timeout(1000);
+    setStatus('6. Done!');
+  });
+
   return (
-    <h5>{status}</h5>
+    <div>
+      <h5>{status}</h5>
 
-    <ul>
-      <li>Parent Task: {parentTask.state}</li>
-      <li>Child Task: {childTask.state}</li>
-      <li>Grandchild Task: {grandchildTask.state}</li>
-    </ul>
+      <ul>
+        <li>Parent Task: {parentTask.state}</li>
+        <li>Child Task: {childTask.state}</li>
+        <li>Grandchild Task: {grandchildTask.state}</li>
+      </ul>
 
-    <button onClick={() => parentTask.perform()} type="button">
-      {parentTask.isRunning ? (
-        Restart Parent Task
-      ): (
-        Perform Parent Task
-      )}
-    </button>
+      <button onClick={() => parentTask.perform()} type="button">
+        {parentTask.isRunning ? 'Restart Parent Task' : 'Perform Parent Task'}
+      </button>
+    </div>
   );
 }
